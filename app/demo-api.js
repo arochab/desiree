@@ -5,7 +5,7 @@ window.DesireeDemo = (() => {
   const now = new Date().toISOString();
   const later = hours => new Date(Date.now() + hours * 3600000).toISOString();
   const mails = [
-    {id:'gmail:api:demo001',sender:'Équipe projet',subject:'Point de vendredi',excerpt:'Deux décisions à préparer pour notre prochain point.',time:'09:00',detail_available:true},
+    {id:'gmail:api:demo001',sender:'Équipe projet',subject:'Point de vendredi',excerpt:'Pour vendredi, il faudrait arriver avec les deux décisions à trancher : le calendrier et le budget.',time:'09:12',detail_available:true},
     {id:'gmail:api:demo002',sender:'Organisation',subject:'Documents à relire',excerpt:'La synthèse du dernier échange est disponible.',time:'08:30',detail_available:false}
   ];
   const midi = {name:'Basse 01',tempo:127,bars:4,notes:Array.from({length:8},(_,i)=>({pitch:[45,48,52,48][i%4],start:i*2,duration:1,velocity:90}))};
@@ -14,7 +14,7 @@ window.DesireeDemo = (() => {
     catalog:{available:true,sets:[{id:'demo-set',name:'Atelier 01',modified:Date.now()/1000},{id:'demo-set-2',name:'Esquisse 02',modified:Date.now()/1000-86400}]},
     inbox:[{source:'gmail',available:true,backend:'demonstration',observed_at:now,coverage:'Exemples fictifs. Aucune connexion à Gmail.',items:mails},{source:'whatsapp',available:true,observed_at:now,coverage:'Exemple fictif. Aucune connexion à WhatsApp.',items:[{id:'whatsapp:demo001',sender:'Équipe atelier',subject:'Préparation du rendez-vous',excerpt:'Nous pouvons préparer les questions ensemble.',detail_available:false}]}],
     memories:[{id:'demo-memory',text:'Privilégier les réponses courtes, avec leurs sources.',domain:'personal',source:'Préférence fictive',created:now},{id:'demo-memory-2',text:'Réserver un créneau à la musique chaque semaine.',domain:'studio',source:'Préférence fictive',created:now}],
-    workspace:{tasks:[{id:'demo-task',title:'Préparer le point de vendredi',reason:'Le message demande de préparer deux décisions. Relire le contexte avant de rédiger les questions.',status:'suggested',domain:'work',created:now,updated:now,source_ids:[mails[0].id],sources:[{id:mails[0].id,kind:'message',source:'gmail',title:mails[0].subject}]}],calendar:{available:true,observed_at:now,window_start:now,window_end:later(336),coverage:'Événements fictifs. Aucune connexion à Google Calendar.',events:[{id:'demo-calendar-1',summary:'Point projet',start:later(24),end:later(25),location:'Visioconférence'},{id:'demo-calendar-2',summary:'Créneau musique',start:later(48),end:later(50)}]}},
+    workspace:{tasks:[{id:'demo-task',title:'Préparer les deux décisions de vendredi',reason:'L’équipe projet attend deux décisions vendredi : le calendrier et le budget.',status:'suggested',domain:'work',created:now,updated:now,source_ids:[mails[0].id],sources:[{id:mails[0].id,kind:'message',source:'gmail',title:mails[0].subject}]}],calendar:{available:true,observed_at:now,window_start:now,window_end:later(336),coverage:'Événements fictifs. Aucune connexion à Google Calendar.',events:[{id:'demo-calendar-1',summary:'Point projet',start:later(24),end:later(25),location:'Visioconférence'},{id:'demo-calendar-2',summary:'Créneau musique',start:later(48),end:later(50)}]}},
     runs:[{id:'demo-run',question:'Prépare mon briefing à partir des sources disponibles.',answer:'Exemple pré-écrit pour découvrir le parcours.\n\n1. Préparer les deux décisions du point projet.\n2. Relire les documents signalés.\n\nCes propositions reposent sur les messages fictifs de cette démonstration.',status:'completed',created:now,updated:now,usage:{provider:'Exemple pré-écrit'},trace:[{tool:'read_inbox',result:{source:'gmail',scenario:'fictif'}},{tool:'read_calendar',result:{scenario:'fictif'}}]}],
     proposals:[{id:'demo-midi',kind:'midi',status:'completed',payload:midi,receipt:{body:{download:'/api/brain/exports/bed5bfc8f1be4f4f.mid'}}}],receipts:[],routines:[{id:'studio-inventory',enabled:0}]
   };
@@ -30,7 +30,7 @@ window.DesireeDemo = (() => {
   const find = (items,wanted) => { const item=items.find(x=>x.id===wanted); if(!item)throw Error('Élément absent du scénario. Réinitialisez la démonstration.'); return item; };
   async function call(path,body={}) {
     if(path==='state')return structuredClone(data);
-    if(path==='tool') { if(body.name!=='read_message')throw Error('Outil absent de la démonstration.'); const message=[...mails,...data.inbox[1].items].find(x=>x.id===body.arguments?.message_id); if(!message)throw Error('Message absent du scénario.'); return {id:message.id,available:true,body:'Bonjour,\n\nPréparons deux décisions : la prochaine étape du projet et les questions encore ouvertes.\n\nCe message est un exemple fictif.',observed_at:now,source:'Démonstration publique'}; }
+    if(path==='tool') { if(body.name!=='read_message')throw Error('Outil absent de la démonstration.'); const message=[...mails,...data.inbox[1].items].find(x=>x.id===body.arguments?.message_id); if(!message)throw Error('Message absent du scénario.'); return {id:message.id,available:true,body:'Merci pour hier, on a bien avancé sur la maquette.\n\nPour vendredi, il faudrait arriver avec les deux décisions à trancher : le calendrier et le budget.\n\nJe t’envoie le compte rendu ce soir.\n\nCe message est un exemple fictif.',observed_at:now,source:'Démonstration publique'}; }
     if(path==='task') { const t=find(data.workspace.tasks,body.id); if(!['suggested','ready','waiting','done','dismissed'].includes(body.status))throw Error('État non reconnu.');t.status=body.status;t.updated=new Date().toISOString();await receipt('task.update',{id:t.id,status:t.status});return {id:t.id,status:t.status,changed:true}; }
     if(path==='task/edit') { const t=find(data.workspace.tasks,body.id);t.title=String(body.title).slice(0,140);t.reason=String(body.reason).slice(0,700);t.updated=new Date().toISOString();await receipt('task.edit',{id:t.id,title:t.title});return {id:t.id,status:t.status}; }
     if(path==='propose') { const proposal={id:id(),kind:body.kind,status:'pending',payload:body.payload};data.proposals.unshift(proposal);save();return {proposal_id:proposal.id}; }
@@ -48,6 +48,6 @@ window.DesireeDemo = (() => {
     if(path==='routine')throw Error('Les routines restent privées. Aucun inventaire lancé depuis cette démonstration.');
     throw Error('Fonction disponible dans l’espace personnel uniquement. Consultez le guide vidéo.');
   }
-  function reset() { data=structuredClone(initial);try{localStorage.removeItem(key);}catch{}location.reload(); }
+  function reset() { data=structuredClone(initial);try{localStorage.removeItem(key);localStorage.removeItem('desiree-geste-v1');}catch{}location.reload(); }
   return {call,reset};
 })();

@@ -1,0 +1,66 @@
+/* Désirée, le geste : un message, sa phrase, l'action qui la garde.
+   Même fichier pour la démo complète et pour la page du portfolio. */
+.dg{--dg-fond:#132a29;--dg-texte:#eeede4;--dg-texte-2:#a1a9a3;--dg-menthe:#c1dfd2;
+  --dg-serif:Literata,Georgia,serif;--dg-sans:Bricolage,system-ui,sans-serif;
+  --dg-t1:var(--cadre-s1,13px);--dg-t2:var(--cadre-s2,18px)}
+
+/* Le message à gauche, l'action dans la marge, sur la ligne de sa phrase.
+   L'action vit dans la rangée du paragraphe marqué : l'alignement tient sans script. */
+.dg-bloc{display:grid;grid-template-columns:60fr 32fr;grid-template-rows:repeat(5,auto) 1fr;column-gap:8%;
+  background:var(--dg-fond);color:var(--dg-texte);padding:clamp(22px,4vw,56px);font:var(--dg-t1)/1.45 var(--dg-sans)}
+.dg-message{display:contents}
+.dg-message>*{grid-column:1}
+.dg-message>.dg-p:last-child{grid-row:5}
+.dg-action{grid-column:2;grid-row:4/-1;align-self:start}
+.dg-meta,.dg-etiquette{font:400 var(--dg-t1)/1.45 var(--dg-sans);color:var(--dg-texte-2);margin:0}
+.dg-objet{font:400 var(--dg-t2)/1.5 var(--dg-serif);margin:6px 0 18px}
+.dg-p{font:400 var(--dg-t2)/1.5 var(--dg-serif);font-optical-sizing:auto;max-width:62ch;margin:0 0 .75em}
+.dg-p:last-of-type{margin-bottom:0}
+
+/* La provenance, seule couleur du module : la phrase dans le message et sa citation */
+.dg-source,.dg-citation mark{color:var(--dg-fond);padding:1px 0;
+  background:linear-gradient(var(--dg-menthe),var(--dg-menthe)) no-repeat 0 100%/100% 100%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-size .25s ease-out,color .25s ease-out}
+.dg-source:focus{outline:none}
+.dg-source:focus-visible{outline:2px solid var(--dg-texte);outline-offset:3px}
+.dg[data-etat=fait] :is(.dg-source,.dg-citation mark){background-size:100% 2px;color:var(--dg-texte)}
+.dg[data-etat=ecartee] .dg-source{background-size:100% 0;color:var(--dg-texte);transition-duration:.2s}
+
+/* Pendant le trajet, chaque mot porte sa propre bande */
+.dg-vol .dg-citation mark{background:none}
+.dg-vol .dg-citation .dg-mot{display:inline-block;line-height:1.25;background:var(--dg-menthe);position:relative;z-index:2}
+
+/* L'action */
+.dg .dg-titre{font:600 var(--dg-t2)/1.35 var(--dg-sans);color:var(--dg-texte);letter-spacing:0;margin:6px 0 0}
+.dg-titre:focus{outline:none}
+.dg-titre:focus-visible{outline:2px solid var(--dg-texte);outline-offset:4px}
+.dg-citation{display:none;margin:14px 0 0}
+.dg .dg-citation a{font:400 var(--dg-t2)/1.5 var(--dg-serif);color:inherit;text-decoration:none}
+.dg-citation a:focus-visible{outline:2px solid var(--dg-texte);outline-offset:3px}
+.dg:is([data-etat=afaire],[data-etat=fait]) .dg-citation{display:block}
+.dg-boutons{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dg-boutons button{min-height:44px;font:500 var(--dg-t1)/1 var(--dg-sans);border-radius:3px;cursor:pointer;border:1px solid var(--dg-texte)}
+.dg-b1{background:var(--dg-texte);color:var(--dg-fond);padding:0 22px}
+.dg-b2{background:none;color:var(--dg-texte);padding:0 18px}
+.dg-boutons button:focus-visible{outline:2px solid var(--dg-texte);outline-offset:2px}
+.dg [data-geste=terminer],.dg-rien{display:none}
+.dg[data-etat=afaire] [data-geste=terminer]{display:inline-block}
+.dg:not([data-etat=suggestion]) :is([data-geste=ajouter],[data-geste=ecarter]){display:none}
+.dg[data-etat=fait] .dg-boutons,.dg[data-etat=ecartee] .dg-action>:not(.dg-rien){display:none}
+.dg-rien{font:400 var(--dg-t2)/1.5 var(--dg-sans);color:var(--dg-texte-2);margin:0}
+.dg[data-etat=ecartee] .dg-rien{display:block}
+
+/* Autour du bloc */
+.dg-consigne{margin:0 0 14px;font:400 var(--dg-t1)/1.45 var(--dg-sans);color:var(--cadre-ink-2,var(--muted,currentColor))}
+.dg-pied{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:16px}
+.dg .dg-pied :is(button,a){display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font:400 var(--dg-t1)/1.45 var(--dg-sans);color:inherit;cursor:pointer;text-decoration:underline 1px;text-underline-offset:4px}
+.dg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Téléphone : l'action se place juste sous le paragraphe de sa phrase */
+@media (max-width:899px){
+  .dg-bloc{grid-template-columns:1fr;grid-template-rows:none}
+  .dg-message>.dg-p:last-child{grid-row:auto;order:2}
+  .dg-action{grid-column:1;grid-row:auto;margin:6px 0 22px;order:1}
+}
+@media (prefers-reduced-motion:reduce){.dg-source,.dg-citation mark{transition:none}}

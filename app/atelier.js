@@ -87,8 +87,13 @@ function taskCard(task){
   const controls=task.status==='suggested'?button('ready','Ajouter',true)+button('dismissed','Écarter'):task.status==='done'||task.status==='dismissed'?button('ready','Rouvrir'):button('done','Terminer',true)+(task.status==='ready'?button('waiting','En attente'):button('ready','Reprendre'));
   return `<article class="task-row" data-task-id="${esc(task.id)}"><div class="task-heading"><h3>${esc(task.title)}</h3><span class="result-tag">${esc(status)}</span></div><p>${esc(task.reason)}</p><details><summary>Sources</summary><div class="task-sources">${sources}</div></details><div class="buttons">${controls}<button class="text-button" data-edit-task="${esc(task.id)}" aria-label="${esc('Ajuster : '+task.title)}">Ajuster</button></div></article>`;
 }
+// Le module du geste (geste.js) montre l'action liée à son message : la liste fait foi, le module suit.
+document.addEventListener('dg:etat',async e=>{const id=e.target.dataset.task;if(!id)return;try{await api('task',{id,status:{suggestion:'suggested',afaire:'ready',fait:'done',ecartee:'dismissed'}[e.detail]});await refresh();}catch(err){toast(err.message);}});
 function renderWorkspace(){
-  const workspace=state?.workspace||{},tasks=workspace.tasks||[],active=tasks.filter(t=>!['done','dismissed'].includes(t.status)),closed=tasks.filter(t=>['done','dismissed'].includes(t.status));
+  const geste=$('.dg[data-task]'),lie=geste&&(state?.workspace?.tasks||[]).find(t=>t.id===geste.dataset.task);
+  if(lie)geste.dispatchEvent(new CustomEvent('dg:poser',{detail:{etat:{suggested:'suggestion',ready:'afaire',waiting:'afaire',done:'fait',dismissed:'ecartee'}[lie.status],quand:Date.parse(lie.updated)}}));
+  // Tant qu'elle n'est qu'une suggestion, l'action liée reste dans le module, pas dans la liste.
+  const workspace=state?.workspace||{},tasks=workspace.tasks||[],active=tasks.filter(t=>!['done','dismissed'].includes(t.status)&&!(t===lie&&t.status==='suggested')),closed=tasks.filter(t=>['done','dismissed'].includes(t.status));
   $('#tasks-count').textContent=active.length?`${active.length} en suivi`:'';
   $('#home-tasks').innerHTML=active.length?active.slice(0,3).map(taskCard).join('')+(active.length>3?`<details><summary>${active.length-3} autres actions</summary>${active.slice(3).map(taskCard).join('')}</details>`:''):'<p class="empty">Ton suivi est libre. Le prochain briefing pourra proposer des actions avec leurs sources.</p><button class="text-button" data-prompt="brief">Préparer mon briefing'+icon('chevron')+'</button>';
   $('#task-history').hidden=!closed.length;$('#closed-tasks').innerHTML=closed.map(taskCard).join('');
