@@ -24,10 +24,17 @@
   transition:background-size .25s ease-out,color .25s ease-out}
 .dg-source:focus{outline:none}
 .dg-source:focus-visible{outline:2px solid var(--dg-texte);outline-offset:3px}
-.dg[data-etat=fait] :is(.dg-source,.dg-citation mark){background-size:100% 2px;color:var(--dg-texte)}
+/* Une bande pleine à la fois : une fois l'action ajoutée, la phrase du message garde un trait */
+.dg[data-etat=fait] :is(.dg-source,.dg-citation mark),.dg[data-etat=afaire] .dg-source{background-size:100% 2px;color:var(--dg-texte)}
 .dg[data-etat=ecartee] .dg-source{background-size:100% 0;color:var(--dg-texte);transition-duration:.2s}
 
-/* Pendant le trajet, chaque mot porte sa propre bande */
+/* Lecture seule (portfolio) : la phrase n'est d'abord qu'un texte, un trait se trace dessous, puis il gonfle en bande */
+.dg[data-auto] .dg-source{-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.dg[data-auto=attente] .dg-source{background-size:0 2px;color:var(--dg-texte);transition:none}
+.dg[data-auto=trait] .dg-source{background-size:100% 2px;color:var(--dg-texte);transition:background-size .45s cubic-bezier(.455,.03,.515,.955)}
+
+/* Pendant le trajet, chaque mot porte sa propre bande ; les mots d'origine s'effacent sous leurs copies */
+.dg.dg-vol .dg-source{color:transparent} /* plus fort que l'état À faire */
 .dg-vol .dg-citation mark{background:none}
 .dg-vol .dg-citation .dg-mot{display:inline-block;line-height:1.25;background:var(--dg-menthe);position:relative;z-index:2}
 
