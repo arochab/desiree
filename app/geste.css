@@ -52,6 +52,7 @@
 .dg[data-etat=ecartee] .dg-rien{display:block}
 
 /* Autour du bloc */
+.dg-demo{margin-bottom:96px} /* page portfolio : de l'air avant la vue d'ensemble */
 .dg-consigne{margin:0 0 14px;font:400 var(--dg-t1)/1.45 var(--dg-sans);color:var(--cadre-ink-2,var(--muted,currentColor))}
 .dg-pied{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:16px}
 .dg .dg-pied :is(button,a){display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font:400 var(--dg-t1)/1.45 var(--dg-sans);color:inherit;cursor:pointer;text-decoration:underline 1px;text-underline-offset:4px}
