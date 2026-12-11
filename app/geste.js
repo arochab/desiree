@@ -71,7 +71,8 @@
         es.forEach(e => e.intersectionRatio >= .98 ? vus.add(e.target) : vus.delete(e.target));
         if (vus.size < 2) return;
         obs.disconnect();
-        document.fonts.ready.then(() => {
+        // seule Literata compte ici, et 300 ms au plus : fonts.ready attendait aussi les polices lourdes du site
+        Promise.race([document.fonts.load('1em Literata').catch(() => {}), new Promise(r => setTimeout(r, 300))]).then(() => {
           if (annule) return;
           plus(800, () => { dg.dataset.auto = 'trait'; });
           plus(1250, () => { delete dg.dataset.auto; });
@@ -105,4 +106,9 @@
       else { dg.dataset.auto = 'attente'; montrer(); }
     }
   });
+
+  // la capture du produit ne défile qu'au téléphone : son cadre ne prend le focus clavier que là
+  const cadre = document.querySelector('.dg-defile'), tel = matchMedia('(max-width:699px)');
+  const focusCadre = () => tel.matches ? cadre.tabIndex = 0 : cadre.removeAttribute('tabindex');
+  if (cadre) { focusCadre(); tel.addEventListener('change', focusCadre); }
 })();

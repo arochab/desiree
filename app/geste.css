@@ -72,4 +72,10 @@
   .dg-message>.dg-p:last-child{grid-row:auto;order:2}
   .dg-action{grid-column:1;grid-row:auto;margin:6px 0 22px;order:1}
 }
+/* Page portfolio : au téléphone, la capture du produit défile dans son cadre, un écran au plus avec sa légende */
+.dg-defile-aide{display:none}
+@media (max-width:699px){
+  .dg-defile{max-height:min(68vh,580px);max-height:min(68svh,580px);overflow-y:auto;outline-offset:3px}
+  .dg-defile-aide{display:inline}
+}
 @media (prefers-reduced-motion:reduce){.dg-source,.dg-citation mark{transition:none}}
