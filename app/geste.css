@@ -1,3 +1,4 @@
+@font-face{font-family:Literata;src:url(fonts/Desiree-Literata.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap} /* Literata réduite : graisse 400, taille optique 20, latin. Licence OFL : fonts/OFL-literata.txt */
 /* Désirée, le geste : un message, sa phrase, l'action qui la garde.
    Même fichier pour la démo complète et pour la page du portfolio. */
 .dg{--dg-fond:#132a29;--dg-texte:#eeede4;--dg-texte-2:#a1a9a3;--dg-menthe:#c1dfd2;

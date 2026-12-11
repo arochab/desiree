@@ -1,6 +1,7 @@
 Désirée interface and demonstration: Adam Chabbi. Written with coding agents (Claude Code and Codex) under his direction.
 GSAP and ScrollTrigger: GreenSock / GSAP, retained distribution copyright headers. https://gsap.com
 Bricolage Grotesque: SIL Open Font License, The Bricolage Grotesque Project Authors. https://github.com/ateliertriay/bricolage
+Literata (subset, weight 400): SIL Open Font License 1.1, Copyright 2017 The Literata Project Authors. https://github.com/googlefonts/literata (license in app/fonts/OFL-literata.txt)
 Inter (video guide only): SIL Open Font License. https://github.com/rsms/inter
 OpenJarvis: Apache License 2.0, open-jarvis contributors. The private product reuses DigestStore. See OPENJARVIS-LICENSE. https://github.com/open-jarvis/OpenJarvis
 Gmail and WhatsApp trademarks and identification assets belong to their respective owners. No endorsement implied.
